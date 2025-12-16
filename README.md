@@ -22,6 +22,22 @@ Reference implementation / boilerplate for AWS Cognito user management
 - Cleaner and simpler Architecture
 - Responsive design
 
+## Latest Updates (v2.1)
+
+### Frontend Application Upgrades:
+- ✅ **Build Tool**: Migrated from Create React App to Vite for faster development and builds
+- ✅ **React**: Upgraded to React 19.x with latest features
+- ✅ **TypeScript**: Upgraded to TypeScript 5.7.x with improved type checking
+- ✅ **React Router**: Upgraded to v7 (latest stable) with updated routing syntax
+- ✅ **Material-UI**: Upgraded to MUI v6 with latest components and styling
+- ✅ **Testing**: Migrated to Vitest for faster test execution
+- ✅ **AWS SDKs**: Updated amazon-cognito-identity-js and aws-sdk to latest versions
+
+### CDK Infrastructure Upgrades:
+- ✅ **AWS CDK**: Upgraded to version 2.174.2 (latest stable)
+- ✅ **TypeScript**: Upgraded to TypeScript 5.7.x
+- ✅ **Testing**: Updated Jest and testing dependencies to latest versions
+
 ## AWS Cognito Infrastructure setup
 
 To help deploy the AWS Cognito infrastructure I've create an Amazon Cloud Development (CDK) script
@@ -32,6 +48,7 @@ CDK deploy instructions
 
 ```bash
 cd cdk
+npm install
 npm run cdk bootstrap   # only needed first time
 npm run cdk deploy
 ```
@@ -40,20 +57,49 @@ After deployment copy the userPoolId and userPoolClientId values from the comman
 
 ## App Configuration
 
-Setup the Cognito environment values buy creating app/.env.local file and adding the following
+Setup the Cognito environment values by creating app/.env.local file and adding the following:
 
 ```bash
-REACT_APP_USERPOOL_ID=YOUR_USER_POOL_ID
-REACT_APP_CLIENT_ID=YOUR_CLIENT_ID
+VITE_USERPOOL_ID=YOUR_USER_POOL_ID
+VITE_CLIENT_ID=YOUR_CLIENT_ID
 ```
 
-Create React App has been used to setup the development process so the next steps should be familiar
+**Note**: Environment variables now use the `VITE_` prefix instead of `REACT_APP_` due to the migration to Vite.
+
+## Development
+
+The application now uses Vite for development and building:
 
 ```bash
 cd app
 npm install
-npm start
+npm run dev      # Start development server (replaces 'npm start')
+npm run build    # Build for production
+npm run preview  # Preview production build
+npm test         # Run tests with Vitest
 ```
+
+### Key Changes from Create React App to Vite:
+
+1. **Development Server**: Use `npm run dev` instead of `npm start`
+2. **Environment Variables**: Use `VITE_` prefix instead of `REACT_APP_`
+3. **Build Output**: Output directory is `build/` (configured for compatibility)
+4. **Faster Builds**: Vite provides significantly faster development and production builds
+5. **Testing**: Uses Vitest instead of Jest for faster test execution
+
+## Migration Notes
+
+### React Router v7 Updates:
+- Routes now use `<Routes>` and `<Route>` with `element` prop instead of `component` prop
+- Navigation uses `useNavigate()` hook instead of `useHistory()`
+- Route patterns follow v7 syntax
+
+### MUI v6 Updates:
+- Updated imports from `@material-ui/core` to `@mui/material`
+- Theme creation uses `createTheme` instead of `createMuiTheme`
+- Palette `type` changed to `mode` (e.g., `mode: 'light'`)
+- `makeStyles` replaced with `styled` components and `sx` prop
+- Grid props like `justify` renamed to `justifyContent`
 
 ## Other Solutions
 
@@ -72,3 +118,6 @@ npm start
 <https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp.html>
 
 <https://docs.aws.amazon.com/cdk/latest/guide/getting_started.html>
+
+<https://vitejs.dev/guide/> - Vite Documentation
+

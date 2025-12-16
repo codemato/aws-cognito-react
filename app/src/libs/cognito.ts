@@ -1,7 +1,7 @@
 import { AuthenticationDetails, CognitoUser, CognitoUserAttribute, CognitoUserPool } from 'amazon-cognito-identity-js'
 
-const userPoolId = process.env.REACT_APP_USERPOOL_ID
-const clientId = process.env.REACT_APP_CLIENT_ID
+const userPoolId = import.meta.env.VITE_USERPOOL_ID
+const clientId = import.meta.env.VITE_CLIENT_ID
 
 console.log(`userpool id=${userPoolId}`)
 console.log(`client id=${clientId}`)
